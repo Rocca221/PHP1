@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sacar Turno - Veterinaria San Martín</title>
+    <style>
+        body { font-family: sans-serif; padding: 20px; background-color: #f9f9f9; }
+        form { background: white; padding: 20px; border-radius: 8px; max-width: 400px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        .campo { margin-bottom: 15px; }
+        label { display: block; margin-bottom: 5px; font-weight: bold; }
+        input, select, textarea { width: 100%; padding: 8px; box-sizing: border-box; border: 1px solid #ccc; border-radius: 4px; }
+        button { background-color: #28a745; color: white; padding: 10px 15px; border: none; border-radius: 4px; cursor: pointer; width: 100%; font-size: 16px; }
+        button:hover { background-color: #218838; }
+    </style>
+</head>
+<body>
+
+    <h2>Solicitud de Turno Online</h2>
+    <p>E.P.E.T. N° 12 — Programación Web Dinámica</p>
+    <hr>
+
+    <form action="procesar_turno.php" method="POST">
+        
+        <div class="campo">
+            <label for="nombre_mascota">Nombre de la Mascota:</label>
+            <input type="text" id="nombre_mascota" name="nombre_mascota" required>
+        </div>
+
+        <div class="campo">
+            <label for="especie">Especie:</label>
+            <select id="especie" name="especie" required>
+                <option value="">-- Selecciona una especie --</option>
+                <option value="perro">Perro</option>
+                <option value="gato">Gato</option>
+                <option value="conejo">Conejo</option>
+                <option value="reptil">Reptil</option>
+                <option value="ave">Ave</option>
+                <option value="otro">Otro</option>
+            </select>
+        </div>
+
+        <div class="campo">
+            <label for="edad">Edad (años):</label>
+            <input type="number" id="edad" name="edad" min="0" max="30" required>
+        </div>
+
+        <div class="campo">
+            <label for="peso">Peso (kg):</label>
+            <input type="number" id="peso" name="peso" min="0" step="0.1" required>
+        </div>
+
+        <div class="campo">
+            <label for="duenio">Nombre del Dueño:</label>
+            <input type="text" id="duenio" name="duenio" required>
+        </div>
+
+        <div class="campo">
+            <label for="email">Email de contacto:</label>
+            <input type="email" id="email" name="email" required>
+        </div>
+
+        <div class="campo">
+            <label for="servicio">Servicio solicitado:</label>
+            <select id="servicio" name="servicio" required>
+                <option value="">-- Selecciona un servicio --</option>
+                <option value="consulta">Consulta ($3500)</option>
+                <option value="vacuna">Vacuna ($5000)</option>
+                <option value="cirugia">Cirugía ($25000)</option>
+                <option value="internacion">Internación ($8000/día)</option>
+                <option value="peluqueria">Peluquería ($4000)</option>
+            </select>
+        </div>
+
+        <div class="campo">
+            <label for="mensaje">Mensaje (Opcional):</label>
+            <textarea id="mensaje" name="mensaje" rows="4"></textarea>
+        </div>
+
+        <button type="submit">Registrar Turno</button>
+    </form>
+
+</body>
+</html>
